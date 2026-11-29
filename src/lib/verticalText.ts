@@ -92,10 +92,12 @@ export function layoutVerticalText(params: {
       }
 
       if (SMALL_PUNCTUATION.has(ch)) {
+        // 横書き用フォントでは「、」「。」がマス左下に描かれているため、
+        // 縦書きの右上に配置するよう大きく右上へ補正する
         glyphs.push({
           char: ch,
-          x: colX + fontSize * 0.28,
-          y: cursorY - fontSize * 0.28,
+          x: colX + fontSize * 0.53,
+          y: cursorY - fontSize * 0.5,
           rotation: 0,
           scaleX: 1,
           scaleY: 1,

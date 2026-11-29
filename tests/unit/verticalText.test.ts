@@ -43,4 +43,17 @@ describe("verticalText", () => {
     });
     expect(glyphs[0]?.rotation).toBe(90);
   });
+
+  it("句読点が通常文字より右側に寄せて配置される", () => {
+    const glyphs = layoutVerticalText({
+      text: "あ。",
+      boxWidth: 200,
+      fontSize: 40,
+      letterSpacing: 4,
+      lineHeight: 1.5,
+      tateChuYoko: true,
+    });
+    expect(glyphs).toHaveLength(2);
+    expect((glyphs[1]?.x ?? 0) - (glyphs[0]?.x ?? 0)).toBeGreaterThanOrEqual(20);
+  });
 });

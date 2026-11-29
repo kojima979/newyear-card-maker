@@ -128,7 +128,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       tateChuYoko: partial?.tateChuYoko ?? true,
       fontFamily: partial?.fontFamily ?? "'Yuji Syuku', serif",
       fontSize: partial?.fontSize ?? 84,
-      fontWeight: partial?.fontWeight ?? "bold",
+      fontWeight: partial?.fontWeight ?? "normal",
       color: partial?.color ?? "#2B2B2B",
       letterSpacing: partial?.letterSpacing ?? 8,
       lineHeight: partial?.lineHeight ?? 1.4,

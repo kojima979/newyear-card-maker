@@ -276,6 +276,35 @@ export function RightPanel() {
                   </label>
                 </div>
 
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateElement(selected.id, { fontWeight: "normal" })
+                    }
+                    className={`py-1.5 rounded-lg border font-medium cursor-pointer ${
+                      selected.fontWeight === "normal"
+                        ? "border-red-700 bg-red-50 text-red-800 font-bold"
+                        : "border-stone-200 text-stone-600"
+                    }`}
+                  >
+                    標準の太さ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateElement(selected.id, { fontWeight: "bold" })
+                    }
+                    className={`py-1.5 rounded-lg border font-medium cursor-pointer ${
+                      selected.fontWeight === "bold"
+                        ? "border-red-700 bg-red-50 text-red-800 font-bold"
+                        : "border-stone-200 text-stone-600"
+                    }`}
+                  >
+                    太字 (Bold)
+                  </button>
+                </div>
+
                 <div className="flex flex-wrap gap-1">
                   {JAPANESE_COLORS.slice(0, 12).map((c) => (
                     <button
